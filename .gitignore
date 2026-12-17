@@ -1,0 +1,17 @@
+*
+!/.gitignore
+!/*.cs
+!/Main.xaml
+!/build.ps1
+!/make-icon.ps1
+!/browser-test.cjs
+!/LICENSE
+!/README.md
+!/PRIVACY.md
+!/Browser/
+!/Browser/manifest.json
+!/Browser/worker.js
+!/Browser/shield.js
+!/.github/
+!/.github/workflows/
+!/.github/workflows/build.yml
