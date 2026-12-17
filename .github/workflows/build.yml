@@ -1,0 +1,32 @@
+name: Windows build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Compile and test
+        shell: powershell
+        run: |
+          .\build.ps1
+          node browser-test.cjs
+          if ($LASTEXITCODE) { throw "Browser tests failed" }
+          $p = Start-Process .\FocusOS.exe -ArgumentList '--test' -Wait -PassThru
+          if ($p.ExitCode) { throw "Desktop tests failed" }
+          Get-FileHash .\FocusOS.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FocusOS-Windows-unsigned
+          if-no-files-found: error
+          path: |
+            FocusOS.exe
+            Browser/manifest.json
+            Browser/shield.js
+            Browser/worker.js
+            LICENSE
+            README.md
+            PRIVACY.md
